@@ -1,8 +1,9 @@
-import { Controller, NotImplementedException } from '@nestjs/common';
+import { Controller, NotImplementedException, ParseUUIDPipe } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrderPaginationDto } from './dto/order.pagination.dto';
+import { ChangeStatusDto } from './dto/change-status.dto';
 
 @Controller()
 export class OrdersController {
@@ -19,13 +20,13 @@ export class OrdersController {
   }
 
   @MessagePattern('findOneOrder')
-  findOne(@Payload() id: string) {
+  findOne(@Payload('id', ParseUUIDPipe) id: string) {
     return this.ordersService.findOne(id);
   }
 
   @MessagePattern('changeOrderStatus')
-  changeOrderStatus(){
-    throw new NotImplementedException();
+  changeOrderStatus(@Payload() changeStatusDto: ChangeStatusDto){
+    return this.ordersService.changeOrderStatus(changeStatusDto);
   }
   
 }
